@@ -21,7 +21,8 @@ package persistence.tools;
  * reported by an {@link EntityModelLinter}.
  *
  * <p>Build tools and plugins can use these levels to determine whether to fail
- * the build or emit console warnings.</p>
+ * the build or emit console warnings. A caller may also map a rule to
+ * {@link #OFF} to suppress it.</p>
  *
  * @since 4.2.0
  * @see LintDiagnostic
@@ -43,6 +44,16 @@ public enum LintSeverity {
     /**
      * Informational suggestion or minor best-practice recommendation.
      */
-    INFO
+    INFO,
+
+    /**
+     * The rule is turned off and reports nothing. Callers pass this level in a
+     * severity-override map to suppress one rule; it keeps {@code OFF} after the
+     * reporting levels so that {@link Enum#compareTo(Enum)} still ranks a
+     * finding from {@code ERROR} up to {@code OFF}.
+     *
+     * @since 4.4.0
+     */
+    OFF
 
 }
